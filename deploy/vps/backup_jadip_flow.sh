@@ -12,5 +12,5 @@ BACKUP_PASSPHRASE_FILE=/root/.jadip-flow-backup.gpgpass BACKUP_REMOTE=b2-crypt:j
   /srv/apps/jadip-flow/deploy/scripts/backup.sh
 rclone copyto /srv/apps/jadip-flow/deploy/.env "b2-crypt:secrets/jadip-flow/env-$(date +%F)" --quiet
 rclone copyto /root/.jadip-flow-backup.gpgpass b2-crypt:secrets/jadip-flow/backup.gpgpass --quiet
-rclone delete b2-crypt:secrets/jadip-flow --min-age 90d --exclude backup.gpgpass --quiet || true
+/root/purge_secrets_par_date.sh b2-crypt:secrets/jadip-flow 90 || echo "ECHEC purge des clés"
 echo "[$(date +%F\ %T)] .env et phrase gpg copiés vers b2-crypt:secrets/jadip-flow"
